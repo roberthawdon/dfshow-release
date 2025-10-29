@@ -1,0 +1,888 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.2 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "SHOW" "1" "Oct 28, 2025" "1.0" "Directory File Show (DF-SHOW)"
+.SH NAME
+show \- An interactive directory/file browser written for Unix-like systems.
+.SH OVERVIEW
+.sp
+The \fBshow\fP application lets users view the names of files and directories on a disk with information about the files. Files can be copied, moved, viewed, and edited (in your system\(aqs default editor). The application is run using the show command. The output is similar to the \fBls\fP command.
+.sp
+The screen is devided into three parts. The first is the command bar which displays the functions available, their hotkeys, and aditional prompts when requested. The commands are described in more detail in the commands \%<#\:commands> and global commands \%<#\:global-commands> sections.
+.sp
+The second part is the middle of the screen between the top and bottom rows. This displays information for the files and directories and is known as the display window. The top three rows of the display window are header lines which identify the information being displayed in each column, the number of objects in the current directory, the total space used by the files in the current directory, the remaining disk space on the mounted partition the directory resides, and the current path. Each line gives the object\(aqs permissions, hard links, the owner and group information, size of the object, date and time of the last modification, as well as the name of each file or directory.
+.sp
+The third part is known as the function bar, each function can be accessed by its numeric function key. The functions are described in more deatail in the functions \%<#\:functions> section.
+.SH COMMAND LINE ARGUMENTS
+.sp
+The following options are shared with \fBls\fP:
+.INDENT 0.0
+.TP
+.B \fB\-@\fP
+Displays extended atributes keys and sizes (macOS only).
+.TP
+.B \fB\-a\fP, \fB\-\-all\fP
+Does not ignore files or directories starting with \fB\&.\fP\&. The
+\fB\&.\fP and \fB\&..\fP objects are never hidden due to their
+navigational functions in \fBshow\fP unless the \(aq\-d\(aq flag is passed
+which results in only \fB\&.\fP being displayed.
+.TP
+.B \fB\-\-author\fP
+Prints the author of the file in the output.
+.TP
+.B \fB\-\-block\-size\fP=SIZE
+Scales sizes by SIZE when printing them; e.g., \(aq\-\-block\-size=M\(aq
+.TP
+.B \fB\-B\fP, \fB\-\-ignore\-backups\fP
+Hides files ending in \fB~\fP, often used as backup files.
+.TP
+.B \fB\-\-color\fP[=COLOR]
+Sets colorizing of files and directories. Can be set to \fBalways\fP
+or \fBnever\fP\&.
+.TP
+.B \fB\-d\fP, \fB\-\-directory\fP
+Lists the current directory only, not its contents.
+.TP
+.B \fB\-f\fP
+Does not sort the output, this is equivilent to running \fBshow\fP
+with \fB\-aU\fP\&.
+.TP
+.B \fB\-\-full\-time\fP
+Sets the Time/Date format to \fBfull\-iso\fP\&.
+.TP
+.B \fB\-g\fP
+Only displays the group of each object. Can be paird with
+\fB\-\-author\fP\&.
+.TP
+.B \fB\-G\fP, \fB\-\-no\-group\fP
+Omits the group of each object in the output.
+.TP
+.B \fB\-h\fP, \fB\-\-human\-readable\fP
+Displays the file sizes in a human readable format. For example,
+1024 Bytes will be represented as 1M.
+.TP
+.B \fB\-\-si\fP
+As above, but uses powers of 1000. (1000 = 1m)
+.TP
+.B \fB\-i\fP, \fB\-\-inode\fP
+Prints the index number of each file
+.TP
+.B \fB\-n\fP, \fB\-numeric\-uid\-gid\fP
+Show numeric values for user and group IDs.
+.TP
+.B \fB\-r\fP, \fB\-\-reverse\fP
+Reverse the order of sorting. Can be paird with \fB\-S\fP or \fB\-t\fP
+.TP
+.B \fB\-s\fP, \fB\-\-size\fP
+Displays file sizes in blocks.
+.TP
+.B \fB\-S\fP
+Sorts files and directories by size, largest first.
+.TP
+.B \fB\-\-time\-style\fP=TIME_STYLE
+Time/Date format. Can be set to \fBfull\-iso\fP, \fBlong\-iso\fP,
+\fBiso\fP, or \fBlocale\fP\&.
+.TP
+.B \fB\-t\fP
+Sorts by modification time, newset first.
+.TP
+.B \fB\-U\fP
+Displays output in the order they\(aqre found.
+.TP
+.B \fB\-Z\fP, \fB\-\-context\fP
+Shows the secuirty context of each file, if one is defined.
+.TP
+.B \fB\-1\fP
+Only shows the file name on display.
+.TP
+.B \fB\-\-help\fP
+Displays help message, then exits.
+.TP
+.B \fB\-\-version\fP
+Displays program version, then exits.
+.UNINDENT
+.sp
+The following options are specific to \fBshow\fP:
+.INDENT 0.0
+.TP
+.B \fB\-\-directories\-only\fP
+Displays only directories, not files.
+.TP
+.B \fB\-\-theme\fP=[THEME]
+Color themes. Passing this argument without an option will display
+available themes.
+.TP
+.B \fB\-\-no\-danger\fP
+Disables the danger color scheme when running with elevated
+privileges.
+.TP
+.B \fB\-\-marked\fP=[MARKED]
+Displays information about marked files. Can be set to \fBalways\fP,
+\fBnever\fP, or \fBauto\fP\&.
+.TP
+.B \fB\-\-no\-sf\fP
+Doesn\(aqt display files using \fBsf\fP (if installed) and defaults to
+the user\(aqs PAGER setting.
+.TP
+.B \fB\-\-show\-on\-enter\fP
+Sets the enter key to launch the show command instead of moving the
+selection down by one.
+.TP
+.B \fB\-\-running\fP
+Checks for parent instances of \fBshow\fP, this is useful when using
+the Run Command option.
+.TP
+.B \fB\-\-settings\-menu\fP
+Launch \fBshow\fP directly into the settings menu.
+.TP
+.B \fB\-\-edit\-themes\fP
+Launches \fBshow\fP directly into the theme editor. (colors)
+.TP
+.B \fB\-\-skip\-to\-first\fP
+Sets the highlighted item to the first object that isn\(aqt \fB\&.\fP or \fB\&..\fP
+.TP
+.B \fB\-\-enable\-mouse\fP=BOOLEAN
+Launches \fBshow\fP with mouse support.
+.UNINDENT
+.SH COMMANDS
+.sp
+Several commands are provided which can be used on a single file or
+multiple files. These commands provide a lot of the functions
+supported by standard Unix commands, but in a convenient user
+interface. The file to be operated on is selected by navigating the
+cursor on the line of the desired file. The highlighed (first
+character) of the command is used to invoke its function. Multiple
+files can be selected using the \(dqMark/Unmark\(dq function. The following
+is a list of valid commands and a brief description of each.
+.INDENT 0.0
+.TP
+.B \fBCopy\fP
+Copy file or marked files to a specified destination.
+.TP
+.B \fBDelete\fP
+Delete file or marked files.
+.TP
+.B \fBEdit\fP
+Invoke the system\(aqs text editor.
+.TP
+.B \fBHidden\fP
+Toggle the visibility of hidden objects.
+.TP
+.B \fBLink\fP
+Create a link between files or directories.
+.TP
+.B \fBModify\fP
+Change the owner/group or permissions of files.
+.TP
+.B \fBQuit\fP
+Quit current directory.
+.TP
+.B \fBRename\fP
+Rename/move file or marked files.
+.TP
+.B \fBShow\fP
+Show file or directory.
+.TP
+.B \fBTouch\fP
+Change file timestamps.
+.TP
+.B \fBeXec\fP
+Runs files marked as executable.
+.TP
+.B \fBhUnt\fP
+Searches and marks files matching a string.
+.UNINDENT
+.sp
+Each of the commands are described in the following paragraphs. If
+the command has any additional propts, they are also described here.
+.INDENT 0.0
+.TP
+.B \fBCopy\fP
+Copy the selected file, or marked files to another file location.
+When using this command, only the destination must be specified.
+The destination file name is requested by one of the following
+prompts. An empty response to the prompt or the \fIESC\fP key is used
+to abort the command. If there are no marked files, a single file
+copy is requested; otherwise, a multiple file copy is requested.
+.sp
+\fBCopy file to:\fP
+.sp
+\fBCopy multiple files to:\fP
+.sp
+If the destination file already exists, confirmation to replace
+the file is requested by the following prompt.
+.sp
+\fBReplace file [<file name>]? (Yes/No)\fP
+.TP
+.B \fBDelete\fP
+Delete the selected file, or marked files. As this is a
+destructive process, confirmation is requested by one of the
+following prompts. If there are no marked files, a single file
+delete is requested; otherwise, a multiple delete is requested.
+.sp
+\fBDelete file? (Yes/No)\fP
+.sp
+\fBDelete file [<file name>]? (Yes/No/All/Stop)\fP
+.sp
+For single files, a \(dqY\(dq will delete files and anything else will
+abort the delete file operation. For multiple files, confirmation
+for all files is requested. A \(dqY\(dq will delete the prompted file,
+an \(dqN\(dq will not delete the file, an \(dqA\(dq will delete all the marked
+files without further confirmation, and an \(dqS\(dq will stop the
+multiple delete command.
+.TP
+.B \fBEdit\fP
+This invokes the default text editor. Please consult the \fBman\fP
+pages of your preferred editor for more information. The edit
+command is set in show\(aqs configuration settings or can utilize
+the \fBVISUAL\fP or \fBEDITOR\fP environment variable. If neither of
+these have been set, the following message is displayed.
+.sp
+\fBPlease set a valid editor utility program command in settings.\fP
+.sp
+To resolve this, set your preferred editor in show\(aqs configuration
+settings or set the following environment variable your shell\(aqs
+user preference file.
+.sp
+\fBexport VISUAL=/usr/bin/vi\fP
+.TP
+.B \fBHidden\fP
+This toggles the display of hidden files and directories. This
+allows adjustment of the \fB\-a\fP option whilst in the application.
+If the currently selected object is hidden by this toggle, the
+cursor is returned to the top of the directory.
+.TP
+.B \fBLink\fP
+Creates a link to the selected file. The type of link is requested
+by the following prompt.
+.sp
+\fBLink Type \- Hard, Symbolic (enter = S)\fP
+.sp
+Selecting \(dqH\(dq will bring up the following prompt.
+.sp
+\fBHard link to:\fP
+.sp
+\fBshow\fP will then create a hard link to the selected file at the target
+specified.
+.sp
+Selecting \(dqS\(dq will bring up the following prompt.
+.sp
+\fBSymbolic link to:\fP
+.sp
+After a location is specified, the following prompt is shown to ask how to
+link to the target file.
+.sp
+\fBLink Location \- Absolute, Relative (enter = R)\fP
+.sp
+Selecting \(dqA\(dq will link to the absoloute file location directly relative to the
+root directory (/).
+.sp
+Selecting \(dqR\(dq will instruct \fBshow\fP to link to the target file relative to the
+destination.
+.TP
+.B \fBModify\fP
+Modify the owner/group properties or changes the permissions of an
+object, or multiple objects. When invoked, the following prompt is
+displayed.
+.sp
+\fBModify \- Owner/Group, Permissions\fP
+.sp
+On systems with SELinux, the following prompt is displayed instead:
+.sp
+\fBModify \- Context, Owner/Group, Permissions\fP
+.sp
+Selecting \(dqO\(dq will bring up two prompts.
+.sp
+\fBSet Owner:\fP
+.sp
+\fBSet Group (owner):\fP
+.sp
+If the names of the owner or group is invalid, an error will be displayed to
+the user. If the group prompt is left blank, then it will use the value of
+the owner prompt.
+.sp
+Selecting \(dqP\(dq will bring up the following prompt.
+.sp
+\fBModify Permissions:\fP
+.sp
+The syntax is a 3 or 4 digit octect. See the \fBman\fP pages for
+\fBchmod\fP for further information.
+.sp
+If SELinux is available, then pressing \(dqC\(dq will bring up the following prompt:
+.sp
+\fBSet Context \- User, Role, Type, Level, Raw String\fP
+.sp
+Selecting \(dqU\(dq, \(dqR\(dq, \(dqT\(dq, or \(dqL\(dq will allow you to modify individual parts of
+the security context. Pressing \(dqS\(dq will let you modify the entire secuirty
+context.
+.TP
+.B \fBQuit\fP
+Closes the current directory currently displayed. The application
+will return you to the previous directory you were viewing. If
+there are no previous directory, a blank screen showing the global
+commands is displayed.
+.TP
+.B \fBRename\fP
+Rename the selected file, or marked files to a new file name. The
+new file name is requested by one of the following prompts. After
+a file is renamed, the new file information line is into the list
+(providing the file has been renamed to the same directory) and
+the old information line is removed. Files can only be moved to
+locations on the same mounted partition. An empty response to the
+prompt or the \fIESC\fP key will abort the command. If there are no
+marked files, a single file rename is requested; otherwise a
+multiple file rename is requested.
+.sp
+\fBRename file to:\fP
+.sp
+\fBRename multiple files to:\fP
+.TP
+.B \fBShow\fP
+Will either display the contents of a directory, or open the
+contents of a file. The show file command is set in show\(aqs
+configuration but can also utilize the \fBPAGER\fP environment
+variable. If neither of these have been set, or the command is
+invalid, the following message is displayed.
+.sp
+\fBPlease set a valid pager utility program command in settings.\fP
+.sp
+To resolve this, set your preferred pager in show\(aqs configuration
+settings or set the following environment variable your shell\(aqs
+user preference file.
+.sp
+\fBexport PAGER=/usr/bin/less\fP
+.TP
+.B \fBTouch\fP
+Sets the timestamp of the selected file(s). When selected, the following
+prompt will be shown.
+.sp
+\fBSet Time \- Accessed, Both, Modified (enter = B)\fP
+.sp
+By default, \fBshow\fP will modify both the access and modified times. When one
+of the options is selected, one of the following prompts are shown.
+.sp
+\fBSet Access Time:\fP
+\fBSet Modifed Time:\fP
+\fBSet Time:\fP
+.sp
+Set the desired time in one of the following formats:
+\fBYYYY\-MM\-DD HH:MM:SS\fP, \fBHH:MM:SS\fP
+.TP
+.B \fBhUnt\fP
+Hunts the selected file, or marked files containing a regex
+string. When used with a single file, the selected file will be
+marked if the string matches. When using multiple files, any files
+not matching the string will be unselected. Case sensitivity is
+requested by the following prompt, afterwards the user is asked to
+input the string to search.
+.sp
+\fBCase Sensitive? (Default = no) (Yes/No)\fP
+.sp
+Following this selection, one of the following prompts will be
+displayed.
+.sp
+\fBMatch Case \- Enter string:\fP
+.sp
+\fBIgnore Case \- Enter string:\fP
+.TP
+.B \fBeXec\fP
+Will execute the selected file if it has the execute flag set and
+the current user running the \fBshow\fP process has permission to.
+Arguments are requested by the following prompt. Unlike other
+commands, an empty response will execute the file without
+arguments. To abort at this prompt, the \fIESC\fP key must be used.
+.sp
+\fBArgs to pass to <file>:\fP
+.sp
+The following error is displayed if the file does not have an
+executable flag, or the user does not have sufficient privileges
+to run.
+.sp
+\fBError: Permission denied\fP
+.UNINDENT
+.SS Creating parent directories
+.sp
+A number of the commands above will display the following prompt to create
+parent directories if they are not present.
+.INDENT 0.0
+.INDENT 3.5
+\fBDirectory [/path/to/directory] does not exist. Create it? (Default = no) (Yes/No)\fP
+.sp
+Selecting \(dqY\(dq will instruct \fBshow\fP to create the missing parent directories
+required to complete the command.
+.sp
+Selecting \(dqN\(dq will abort the command due to the required parent directories
+not being available. An error message will be shown.
+.UNINDENT
+.UNINDENT
+.SH FUNCTIONS
+.sp
+In order to select objects to be used by the commands described in
+the previous section, the cursor must be moved to the line of the
+desired object. The functions to move the cursor and the list of
+files in the display window are described here. A list of the valid
+functions and their associated function keys is given list.
+.INDENT 0.0
+.TP
+.B \fBF1\fP, \fBPgDn\fP
+Page Down
+.TP
+.B \fBF2\fP, \fBPgUp\fP
+Page Up
+.TP
+.B \fBF3\fP
+Top of List
+.TP
+.B \fBF4\fP
+Bottom of List
+.TP
+.B \fBF5\fP
+Refresh Directory
+.TP
+.B \fBF6\fP
+Mark/Unmark File
+.TP
+.B \fBF7\fP
+Mark All Files
+.TP
+.B \fBF8\fP
+Unmark All Files
+.TP
+.B \fBF9\fP
+Sort List
+.TP
+.B \fBF10\fP
+Block Mark
+.TP
+.B \fBHOME\fP
+Top of Display
+.TP
+.B \fBEND\fP
+Bottom of Display
+.TP
+.B \fBDown\fP, \fBRETURN\fP
+Down one line (\fBRETURN\fP can be repurposed to be the \fBShow\fP command using the \fB\-\-show\-on\-enter\fP argument)
+.TP
+.B \fBUp\fP
+Up one line
+.TP
+.B \fBRight\fP
+Right one column
+.TP
+.B \fBLeft\fP
+Left one column
+.TP
+.B \fBESC\fP
+Global Commands
+.UNINDENT
+.sp
+The display functions with their associated key assignments are
+described here.
+.INDENT 0.0
+.TP
+.B \fBPage Down\fP
+\fBF1, PgDn\fP: Scroll the display window down or forward a page on
+the list of files. The cursor is left in the same relative row of
+the window unless the end of the list is reached. If the last file
+of the list is already displayed in the window, the list is not
+scrolled, but the cursor is placed on the last file in the list.
+.TP
+.B \fBPage Up\fP
+\fBF2, PgUp\fP: Scroll the display window up or backward a page on
+the list of files. The cursor is left in the same relative row of
+the window unless the beginning of the list is reached. If the
+first file of the list is already displayed in the window, the
+list is not scrolled, but the cursor is placed on the first file
+in the list.
+.TP
+.B \fBTop of List\fP
+\fBF3\fP: Display the beginning of the list of files in the window
+and place the cursor on the first file in the list.
+.TP
+.B \fBBottom of List\fP
+\fBF4\fP: Display the end of the list of files in the display window
+and place the cursor on the last file of the list.
+.TP
+.B \fBRefresh Directory\fP
+\fBF5\fP: Rereads the directory. This function is useful to update
+the list of files after several new files have been created or
+updated outside of the application.
+.TP
+.B \fBMark/Unmark File\fP
+\fBF6\fP: Toggle the file mark on the current file. The file mark is
+indicated with an \(dq*\(dq in front of the file name.
+.TP
+.B \fBMark All Files\fP
+\fBF7\fP: Set the file mark on all the files but not directories in
+the list.
+.TP
+.B \fBUnmark All Files\fP
+\fBF8\fP: Remove the file marks from all files in the list.
+.TP
+.B \fBSort List\fP
+\fBF9\fP: Normally, the file list is sorted by file name
+alphabetically. This function allows the files to be listed based
+on another sorting criteria which is requested by the following
+promt.
+.sp
+\fBSort list by \- Date & time, Name, Size\fP
+.sp
+The option is selected by using the first letter of the option
+name.
+.sp
+\fBDate & time\fP: Sort the list on date and time so the newest
+files are at the top of the list.
+.sp
+\fBName\fP: Sort the list on the file name.
+.sp
+\fBSize\fP: Sort the list on file size so the largest are at the top
+of the list.
+.sp
+Using \fISHIFT\fP whilst selecting an option performs that action in
+reverse order.
+.TP
+.B \fBBlock Mark\fP
+\fBF10\fP: Marks all files between two points. Files marked will be
+indicated with an \fB*\fP in front of them.
+.TP
+.B \fBTop of Display\fP
+\fBHOME\fP: Move the cursor to the first file on the current
+display.
+.TP
+.B \fBBottom of Display\fP
+\fBEND\fP: Move the cursor to the last file on the current display.
+.TP
+.B \fBDown One Line\fP
+\fBDown Arrow, Return\fP: Move the cursor down one line to the next
+file in the display. If the cursor is on the bottom row of the
+window, the window is scrolled down one line. If the present line
+is the last file in the list, the cursor is not repositioned.
+.TP
+.B \fBUp One Line\fP
+\fBUp Arrow\fP: Move the cursor up one line to the next file in the
+display. If the cursor is on the top row of the window, the window
+is scrolled up one line. If the present line is the first file in
+the list, the cursor is not repositioned.
+.TP
+.B \fBRight one column\fP
+\fBRight Arrow\fP: Moves the display area one column. This occurs
+when an entry rolls off the edge of the display. Scrolling will
+stop at the end of the longest entry.
+.TP
+.B \fBLeft one column\fP
+\fBLeft Arrow\fP: Moves the display area one column.
+.TP
+.B \fBGlobal Commands\fP
+\fBESC\fP: Invoke the global commands \%<#\:global-commands>
+described in the next section. This allows another directory to be
+displayed without terminating the current display.
+.UNINDENT
+.SH GLOBAL COMMANDS
+.sp
+When a file group display is terminated with the Quit command, one of
+the following commands can be used to display another group of files,
+invoke the editor for a fire, or terminate the application
+completely. The first character of the command is used to invoke the
+desired function. The command line is shown below.
+.sp
+\fBcOlors, Config, Edit file, Help, Make dir, Quit, Run, Show dir, Touch file\fP
+.sp
+These commands are desctibed below.
+.INDENT 0.0
+.TP
+.B \fBcOlors\fP
+Launches an inbuilt color configuration utility which cusomizes
+the colors for the various display areas in all the utilities.
+Further information can be found in the colors \%<#\:colors>
+section.
+.TP
+.B \fBConfig\fP
+Launches \fIshow\fP\(aqs configuration menu. From here, all aspects of
+\fBshow\fP can be configured, and settings saved so they will persist
+between sessions. Further information can be found in the
+configuring show \%<#\:configuring-show> section.
+.TP
+.B \fBEdit file\fP
+Invoke the default text editor to edit the specified file. The
+file name is requested by the following prompt. An empty response
+is used to abort this command.
+.sp
+\fBEdit File \- Enter pathname:\fP
+.TP
+.B \fBHelp\fP
+Launches the \fBman\fP pages for \fBshow\fP\&.
+.TP
+.B \fBMake dir\fP
+Make a new directory. The directory name is requested by the
+following prompt. An empty response is used to abort this command.
+.sp
+\fBMake Directory \- Enter pathname:\fP
+.TP
+.B \fBQuit\fP
+Terminate \fBshow\fP\&.
+.TP
+.B \fBRun\fP
+Invoke your shell. The \fBshow\fP application is still resident, so
+the \(dqexit\(dq command will return to the application.
+.TP
+.B \fBShow dir\fP
+Invoke the application to display another directory. The directory
+name is requrested by the following prompt. An empty response is
+used to abort this command.
+.sp
+\fBShow Directory \- Enter pathname:\fP
+.TP
+.B \fBTouch file\fP
+Updates the timestamp of a specified file requested by the following prompt.
+If the file doesn\(aqt exist, it will be created.
+.sp
+\fBTouch File \- Enter pathname:\fP
+.sp
+The following prompt is shown to ask if the time should be set to a specific
+date.
+.sp
+\fBSet Time? Yes/No (enter = N)\fP
+.sp
+Selecting No will set the file\(aqs access and modification time to the current
+time.
+.UNINDENT
+.SH CONFIGURING SHOW
+.sp
+\fBshow\fP features an inbuilt configuration menu where the user can tweak
+the default settings. It is accessed from the global menu.
+.sp
+The following screen is displayed.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+SHOW Settings Menu \- Quit, Revert, Save
+
+   Global Settings
+       [ ] Enable mouse (Requires restart)
+
+   Display Settings
+       [ ] Display file colors
+       <\-> Show marked file info: <never> <always> <auto>
+       <\-> Sorting mode: <name> <date> <size> <unsorted>
+       [ ] Reverse sorting order
+       <\-> Time style: <locale> <iso> <long\-iso> <full\-iso>
+       [ ] Use SI units
+       [ ] Human readable sizes
+       [ ] Show Inode
+       [ ] Use numeric UID and GIDs
+       < > Owner Column: <owner> <group> <author>
+       [ ] Show security context of files
+       [ ] Display only current directory
+       [ ] Display only directories
+       [ ] Show allocated size in blocks
+
+   File Settings
+       [ ] Show hidden files
+       [ ] Hide backup files
+
+   Behavior Settings
+       [ ] Use 3rd party pager over SF
+       [ ] Enter key acts like Show
+       [ ] Skip to the first object
+       <\-> Mouse scroll interval size: <1> <2> <3> <4> <5> <6> <7> <8> <9>
+
+   External App Settings
+       [ ] Override default editor
+        \-> Editor utility program command: nvim
+       [ ] Override default pager
+        \-> Pager utility program command: less
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+There are three types of configuration items, each denoted with a different
+symbol:
+.sp
+\fB[ ]\fP
+Indicates a toggle switch, when active, the switch will display \fB[*]\fP\&.
+To toggle a value, press \fISPACE\fP when the cursor is highlighed over a specific item.
+.sp
+\fB<\->\fP
+Indicates a single value option, the active item will be highlighted. To change
+the value, use either the arrow keys, or \fISPACE\fP to toggle through each available
+option.
+.sp
+\fB< >\fP
+Indicates a multi value option, the active items will be highlighted. To change
+their values, use the arrow keys to highlight the desired option and press
+\fISPACE\fP to toggle its activation status.
+.sp
+\fB\->\fP:
+Indicates a free text box. To change the value, press \fISPACE\fP and edit the value.
+When finished, press \fIENTER\fP to confirm the change. Pressing \fIESC\fP or setting a
+blank value will abort the change.
+.sp
+The following commands can be used within this menu.
+.sp
+\fBQuit\fP
+Applies changes and either returns to the previous screen.
+.sp
+\fBRevert\fP
+Reverts settings to their original value from when the settings menu was
+invoked.
+.sp
+\fBSave\fP
+Saves settings for future sessions.
+.sp
+The inbuilt Colors utility is used to customize the colors used in
+the applications. It is accessed from the global menu of the \fBshow\fP
+utility.
+.sp
+The following screen is displayed after launch.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+Color number, Load, Quit, Save, Toggle, Use
+
+    Command lines                            !\-Default
+    Display lines                            ?\-Default Bold
+    Error messages                           0\-Black
+    Information lines                        1\-Red
+    Heading lines                            2\-Green
+    Danger lines                             3\-Brown
+    Selected block lines                     4\-Blue
+    Highlight                                5\-Magenta
+    Text input                               6\-Cyan
+    Directories                              7\-Light Gray
+    Symbolic links                           8\-Dark Gray
+    Orphened symbolic links                  9\-Light Red
+    Executable files                         A\-Light Green
+    Set user identification                  B\-Yellow
+    Set group identification                 C\-Light Blue
+    Sticky bit directory                     D\-Light Magenta
+    Sticky bit directory \- other writable    E\-Light Cyan
+                                             F\-White
+
+
+                   Select 0 to F for desired foreground color
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Initially, the cursor is positioned beside the \(dqCommand lines\(dq
+string. The cursor can be moved to each of the display types using
+the up and down cursor keys, and each color can be set by using the
+number of the desired color. The background color can be set by using
+the \fBToggle\fP command. Each of the types of lines are described
+below.
+.INDENT 0.0
+.TP
+.B \fBCommand lines\fP
+The color of the top and bottom lines of each utility. These lines
+display the valid command, funcation keys and other global
+information.
+.TP
+.B \fBDisplay lines\fP
+The color for the main text lines in each utilities\(aq display.
+.TP
+.B \fBError messages\fP
+The color in which any error messages are displayed.
+.TP
+.B \fBInformation lines\fP
+The color used to display general information such as the
+directory header information.
+.TP
+.B \fBHeading lines\fP
+The color used to display the headings for each column in
+\fBshow\fP\&.
+.TP
+.B \fBDanger lines\fP
+The color used to replace the informationa lines with a warning,
+such as when running as the root user.
+.TP
+.B \fBSelected block lines\fP
+The color of the selected block lines of the current file in the
+\fBshow\fP utility.
+.TP
+.B \fBHighlight\fP
+The color of the command/function keys.
+.TP
+.B \fBText input\fP
+The color of input text lines.
+.UNINDENT
+.sp
+The following color settings are used when \fB\-\-color\fP arguement is used.
+They are used to differentiate object status:
+.sp
+\fBDirectories\fP
+.sp
+\fBSymbolic links\fP
+.sp
+\fBOrphened symbolic links\fP
+.sp
+\fBExecutable files\fP
+.sp
+\fBSet user identification\fP
+.sp
+\fBSet group identification\fP
+.sp
+\fBSticky bit directory\fP
+.sp
+\fBSticky bit directory \- other writable\fP
+.sp
+After each of the colors have been changed to the desired color, the
+theme must be saved with the \fBSave\fP command. All the commands are
+described below.
+.INDENT 0.0
+.TP
+.B \fBLoad\fP
+Loads a theme file so it can be modified or used. The following
+promt requests the data file name.
+.sp
+\fBLoad Colors \- Enter file pathname:\fP
+.TP
+.B \fBQuit\fP
+Quit the color modification utility and return to \fBshow\fP\&.
+.TP
+.B \fBSave\fP
+Save the theme information in a data file for use by all the
+utilities. The following promt requests the data file name.
+.sp
+\fBSave Colors \- Enter file pathname:\fP
+.TP
+.B \fBToggle\fP
+Switches between foreground and background selection.
+.TP
+.B \fBUse\fP
+Sets the theme as the default to persist between sessions. The current
+theme needs to be saved before this command can be used.
+.UNINDENT
+.SH Author
+Robert Ian Hawdon
+.SH Copyright
+2025, Robert Ian Hawdon
+.\" End of generated man page.
