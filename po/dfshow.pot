@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dfshow v1.0.0\n"
+"Project-Id-Version: dfshow v1.0.1\n"
 "Report-Msgid-Bugs-To: https://github.com/roberthawdon/dfshow/issues\n"
-"POT-Creation-Date: 2025-10-28 23:25+0000\n"
+"POT-Creation-Date: 2026-05-27 17:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -600,7 +600,7 @@ msgstr ""
 msgid "There are no parent show applications currently running.\n"
 msgstr ""
 
-#: src//showfunctions.c:1579
+#: src//showfunctions.c:1574
 #, c-format
 msgid ""
 "\n"
@@ -608,113 +608,113 @@ msgid ""
 "\n"
 msgstr ""
 
-#: src//showfunctions.c:1700
+#: src//showfunctions.c:1695
 msgid "Please set a valid pager utility program command in settings."
 msgstr ""
 
-#: src//showfunctions.c:1703 src//showfunctions.c:1765 src//showmenus.c:2273
+#: src//showfunctions.c:1698 src//showfunctions.c:1760 src//showmenus.c:2273
 msgid "Error: Permission denied"
 msgstr ""
 
-#: src//showfunctions.c:1762
+#: src//showfunctions.c:1757
 msgid "Please set a valid editor utility program command in settings."
 msgstr ""
 
-#: src//showfunctions.c:2055
+#: src//showfunctions.c:2050
 msgid "Error: Unable to move file between mount points"
 msgstr ""
 
-#: src//showfunctions.c:2062
+#: src//showfunctions.c:2057
 msgid "Error: Invalid Destination"
 msgstr ""
 
-#: src//showfunctions.c:2178
+#: src//showfunctions.c:2173
 msgid "file"
 msgstr ""
 
-#: src//showfunctions.c:2180
+#: src//showfunctions.c:2175
 msgid "files"
 msgstr ""
 
-#: src//showfunctions.c:2187
+#: src//showfunctions.c:2182
 #, c-format
 msgid "MARKED: %s in %s %s"
 msgstr ""
 
-#: src//showfunctions.c:2376
+#: src//showfunctions.c:2371
 msgid "Error: Directory Returned 0 Objects"
 msgstr ""
 
-#: src//showfunctions.c:2400
+#: src//showfunctions.c:2395
 msgid "Could not open the directory"
 msgstr ""
 
-#: src//showfunctions.c:2415
+#: src//showfunctions.c:2410
 #, c-format
 msgid "The location %s cannot be opened or is not a directory"
 msgstr ""
 
-#: src//showfunctions.c:2670
+#: src//showfunctions.c:2665
 msgid "---Attrs---"
 msgstr ""
 
-#: src//showfunctions.c:2673
+#: src//showfunctions.c:2668
 msgid "---Context---"
 msgstr ""
 
-#: src//showfunctions.c:2679
+#: src//showfunctions.c:2674
 msgid "--Inode--"
 msgstr ""
 
-#: src//showfunctions.c:2685
+#: src//showfunctions.c:2680
 msgid "-Blocks-"
 msgstr ""
 
-#: src//showfunctions.c:2691
+#: src//showfunctions.c:2686
 msgid "-Driver/Size-"
 msgstr ""
 
-#: src//showfunctions.c:2693
+#: src//showfunctions.c:2688
 msgid "-Size-"
 msgstr ""
 
-#: src//showfunctions.c:2695
+#: src//showfunctions.c:2690
 msgid "---Date & Time---"
 msgstr ""
 
-#: src//showfunctions.c:2696
+#: src//showfunctions.c:2691
 msgid "----Name----"
 msgstr ""
 
-#: src//showfunctions.c:2704
+#: src//showfunctions.c:2699
 msgid "-Owner-"
 msgstr ""
 
-#: src//showfunctions.c:2708
+#: src//showfunctions.c:2703
 msgid "-Group-"
 msgstr ""
 
-#: src//showfunctions.c:2712 src//showfunctions.c:2732
+#: src//showfunctions.c:2707 src//showfunctions.c:2727
 msgid "-Owner & Group-"
 msgstr ""
 
-#: src//showfunctions.c:2716
+#: src//showfunctions.c:2711
 msgid "-Author-"
 msgstr ""
 
-#: src//showfunctions.c:2720
+#: src//showfunctions.c:2715
 msgid "-Owner & Author-"
 msgstr ""
 
-#: src//showfunctions.c:2724
+#: src//showfunctions.c:2719
 msgid "-Group & Author-"
 msgstr ""
 
-#: src//showfunctions.c:2728
+#: src//showfunctions.c:2723
 msgid "-Owner, Group, & Author-"
 msgstr ""
 
-#: src//showfunctions.c:2811
+#: src//showfunctions.c:2806
 #, c-format
 msgid "%i Objects   %s Used %s Available"
 msgstr ""
